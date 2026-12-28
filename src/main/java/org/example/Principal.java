@@ -58,16 +58,14 @@ public class Principal {
 
   while (rodando) {
 
-
-
+       
    System.out.println("==== SELECIONE UMA OPÇÃO ====");
    System.out.println("1- Lista de livros");
    System.out.println("2- Pegar livro emprestado");
    System.out.println("3- Devolver livro");
    System.out.println("0- Sair.");
-
    String opcao = scan.nextLine();
-   scan.nextLine();
+   
 
    switch (opcao) {
     case "1":
@@ -79,29 +77,28 @@ public class Principal {
      System.out.println("Digite o nome do livro: ");
      String nome = scan.nextLine();
 
+     System.out.println("Busquei: [" + nome + "]");
      Livro encontrado = biblioteca.buscarLivro(nome);
 
      if (encontrado == null) {
       System.out.println("Livro não encontrado");
      } else {
-      encontrado.emprestarLivro();
-
-      System.out.println("Deseja pegar emprestado?");
+      System.out.println("Deseja pegar emprestado (Sim/Não?");
       System.out.println("=====================");
 
 
       String pegar = scan.nextLine();
-      switch (pegar) {
-       case "Sim":
-        System.out.println("Livro emprestado com sucesso.");
-        break;
-       case "Não":
-        System.out.println("Sistema encerrado.");
-        break;
+      if (pegar.equalsIgnoreCase("Sim")) {
+        encontrado.emprestarLivro();
+        System.out.println("Livro emprestado com sucesso!");
+              } else {
+        System.out.println("Livro não emprestado");
+        
       }
-      break;
-
+      
      }
+
+     break;
     case "3":
      System.out.println("Digite o nome do livro:");
      String devolver = scan.nextLine();
